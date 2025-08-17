@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="card p-4">
+        <h3>Student: {{ student.name }}</h3>
+        
+        <h5 class="mt-3">Marks:</h5>
+        <ul class="list-group">
+            {% for subject, mark in student.subjects.items() %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>{{ subject }}</strong>
+                    <span>{{ mark }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="mt-4">
+            <h5>Grade: 
+                {% if student.grade == 'A' %}
+                    <span class="grade-A">{{ student.grade }}</span>
+                {% elif student.grade == 'B' %}
+                    <span class="grade-B">{{ student.grade }}</span>
+                {% else %}
+                    <span class="grade-C">{{ student.grade }}</span>
+                {% endif %}
+            </h5>
+        </div>
+    </div>
+{% endblock %}
